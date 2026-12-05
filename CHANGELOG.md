@@ -4,6 +4,8 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-05
+
 ### Added
 
 - eSewa ePay v2: signed checkout form, signed callback verification, status lookup.
@@ -22,3 +24,6 @@ All notable changes to this project are documented here. The format follows [Kee
 ### Security
 
 - Hardening from the first security review: `PaymentCompleted` is redelivered by reconcile if a listener fails; events are dispatched only after the outermost transaction commits; locally expired eSewa payments are reconciled; signed eSewa callbacks must report the stored amount; amount mismatches are flagged once and taken out of automatic processing; reconcile checks least recently verified payments first; sandbox mode is off by default.
+
+[Unreleased]: https://github.com/Pra-j/laravel-nepal-pay/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/Pra-j/laravel-nepal-pay/releases/tag/v0.1.0
