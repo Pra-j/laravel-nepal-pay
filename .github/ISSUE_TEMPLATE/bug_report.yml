@@ -1,0 +1,41 @@
+name: Bug report
+description: Something does not work as documented.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Do not paste secret keys, real customer data, or full gateway responses. Security issues go through private reporting instead.
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Package, Laravel and PHP versions.
+      placeholder: laravel-nepal-pay 0.1.0, Laravel 13.2, PHP 8.4
+    validations:
+      required: true
+  - type: dropdown
+    id: gateway
+    attributes:
+      label: Gateway
+      options: [eSewa, Khalti, Both, Not gateway-specific]
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Mode
+      options: [Sandbox, Live]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
