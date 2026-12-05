@@ -12,7 +12,12 @@ All notable changes to this project are documented here. The format follows [Kee
 - `PaymentCompleted`, `PaymentStatusChanged` and `PaymentAmountMismatch` events.
 - Callback routes with rate limiting and open-redirect protection.
 - `nepal-pay:reconcile` command for payments whose customers never returned.
-- Opt-in tests against the live eSewa sandbox.
+- Opt-in tests against the live eSewa and Khalti sandboxes.
+- CI job that installs the package into a fresh Laravel app.
+
+### Fixed
+
+- Installation in Laravel 13 apps that use Guzzle 8: the package no longer pins Guzzle itself.
 
 ### Security
 

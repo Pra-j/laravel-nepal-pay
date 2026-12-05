@@ -63,8 +63,31 @@ jobs:
       - run: vendor/bin/pint --test
       - run: composer audit
 
+  fresh-app:
+    name: Install into a fresh Laravel app
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          path: package
+
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: '8.4'
+          coverage: none
+
+      - name: Create app and require the package
+        run: |
+          composer create-project laravel/laravel app --prefer-dist --no-interaction --no-progress
+          cd app
+          composer config repositories.local '{"type":"path","url":"../package","options":{"symlink":false}}'
+          composer require "pra-j/laravel-nepal-pay:*@dev" --no-interaction --no-progress
+          php artisan migrate --force
+          php artisan route:list --path=nepal-pay
+
   sandbox:
-    name: Live eSewa sandbox
+    name: Live eSewa and Khalti sandboxes
     runs-on: ubuntu-latest
     if: github.event_name == 'schedule' || github.event_name == 'push'
     steps:

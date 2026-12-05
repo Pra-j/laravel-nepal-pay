@@ -35,7 +35,7 @@ php artisan vendor:publish --tag=nepal-pay-config
 
 ## Configuration
 
-Sandbox mode must be turned on explicitly. It needs no credentials for eSewa (it uses eSewa's public test merchant). Khalti needs a key from [test-admin.khalti.com](https://test-admin.khalti.com) even in sandbox mode.
+Sandbox mode must be turned on explicitly. It needs no credentials for eSewa (it uses eSewa's public test merchant). For Khalti, use your own key from [test-admin.khalti.com](https://test-admin.khalti.com), or the public sandbox key from Khalti's documentation for a quick try.
 
 ```dotenv
 NEPAL_PAY_SANDBOX=true
@@ -166,7 +166,7 @@ NEPAL_PAY_SANDBOX_TESTS=1 vendor/bin/pest --group=sandbox   # calls the real eSe
 composer analyse                                       # PHPStan level 8
 ```
 
-To test a full payment by hand in sandbox mode, use eSewa test ID `9806800001` with password `Nepal@123` and token `123456`, or a Khalti test wallet from the Khalti docs.
+To test a full payment by hand in sandbox mode, use Khalti test ID `9800000001` with MPIN `1111` and OTP `987654`, or eSewa test ID `9806800001` with password `Nepal@123` and token `123456`. Khalti adds its service charge on its own page; the lookup still reports your amount, so the amount check passes.
 
 ## Security
 
